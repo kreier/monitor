@@ -1,0 +1,22 @@
+# Docker Compose for local testing and Synology Container Manager (ADR 0005)
+services:
+  monitor:
+    image: ghcr.io/kreier/monitor:latest
+    # Alternative registry:
+    # image: kreier/monitor:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monitor
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - TZ=${TZ:-UTC}
+      - MONITOR_DATA_DIR=/data
+    volumes:
+      # On Synology DiskStation, e.g.: /volume1/docker/monitor/data:/data
+      - ./data:/data

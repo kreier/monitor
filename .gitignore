@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# monitor local runtime data & generated reports
+/data/
+*.db-wal
+*.db-shm
+Report_*.pdf

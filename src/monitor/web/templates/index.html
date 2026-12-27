@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}monitor — Dashboard{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>{{ stage }}</h2>
+  <p>Version <code>{{ version }}</code> is running.</p>
+  <p>Health check endpoint: <a href="/health"><code>/health</code></a></p>
+</section>
+
+<section class="card">
+  <h3>Planned Modules</h3>
+  <ul>
+    <li><strong>Email accounts (IMAP)</strong>: daily total, inbox, and unread counts.</li>
+    <li><strong>Public APIs</strong>: <code>kreier/solar</code> (PhuMy), <code>kreier/todo</code>, <code>photo-gc.web.app</code> / <code>kreier/bilder</code>, and future targets.</li>
+    <li><strong>Monthly PDF report</strong>: <code>Report_YYYY-MM.pdf</code> for the previous month sent via SMTP.</li>
+  </ul>
+</section>
+{% endblock %}
