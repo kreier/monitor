@@ -59,6 +59,27 @@ class ScaffoldTests(unittest.TestCase):
                 )
             )
 
+    def test_mkdocs_nav_targets_exist(self) -> None:
+        repo_root = Path(__file__).resolve().parents[1]
+        mkdocs_yml = (repo_root / "mkdocs.yml").read_text(encoding="utf-8")
+        docs_dir = repo_root / "docs"
+        referenced_md: list[str] = []
+        in_nav = False
+        for line in mkdocs_yml.splitlines():
+            if line.startswith("nav:"):
+                in_nav = True
+                continue
+            if in_nav and line and not line.startswith(" "):
+                break
+            if in_nav and ".md" in line:
+                md_path = line.split(":")[-1].strip() if ":" in line else line.lstrip("- ").strip()
+                if md_path.endswith(".md"):
+                    referenced_md.append(md_path)
+
+        self.assertGreaterEqual(len(referenced_md), 10)
+        for rel in referenced_md:
+            self.assertTrue((docs_dir / rel).is_file(), f"Missing docs page referenced in nav: {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()

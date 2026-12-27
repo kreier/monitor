@@ -27,10 +27,12 @@ Credentials and data stay on the host machine (for example, a Synology DiskStati
 cp .env.example .env
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev,docs]"
 pytest
-uvicorn monitor.main:app --reload --port 8080
+MONITOR_DATA_DIR=./data uvicorn monitor.main:app --reload --port 8080
 ```
+
+Preview the documentation site locally with `mkdocs serve` (<http://127.0.0.1:8000>).
 
 ### Docker Compose
 
@@ -41,8 +43,11 @@ docker compose up --build
 
 Open <http://localhost:8080> for the placeholder Web UI and <http://localhost:8080/health> for the health check.
 
-## Documentation
+## Documentation & Status API
 
+- **Published Docs (GitHub Pages)**: <https://kreier.github.io/monitor/>
+- **Public Build Status Endpoint**: <https://kreier.github.io/monitor/api/v1/status.json> (via [`kreier/status-api`](https://github.com/kreier/status-api))
+- [Local Development & Synology DS216+II Deployment](docs/deployment-synology.md)
 - [Architecture Decision Records (ADRs)](docs/adr/README.md)
 - [Development Roadmap & Stages](docs/ROADMAP.md)
 

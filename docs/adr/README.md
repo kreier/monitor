@@ -12,6 +12,7 @@ This directory records the key architectural decisions made for **monitor** as i
 | [0004](./0004-plugin-based-api-checkers.md) | Extensible Plugin-Based API Checkers | Proposed |
 | [0005](./0005-containerization-and-distribution.md) | Containerization and Dual-Registry Distribution | Proposed |
 | [0006](./0006-monthly-pdf-report-generation.md) | Monthly PDF Report Generation and Dispatch | Proposed |
+| [0007](./0007-documentation-and-status-api.md) | Public Documentation (MkDocs Material) and `status-api` Endpoint | Proposed |
 
 ## Format
 
